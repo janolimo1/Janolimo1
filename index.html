@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jano Limo | Cadillac Chauffeur Booking</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            300: '#dec763',
+                            400: '#d3b03b',
+                            500: '#c59b27',
+                            600: '#a3791d',
+                        },
+                        onyx: {
+                            800: '#2b303e',
+                            900: '#111317',
+                            950: '#0a0b0d',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-onyx-950 text-gray-200 font-sans min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- Header -->
+    <header class="bg-onyx-900/90 border-b border-onyx-800 sticky top-0 z-40 backdrop-blur-md">
+        <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-full border border-gold-400 flex items-center justify-center bg-onyx-950">
+                    <span class="font-serif text-gold-400 font-bold text-lg">J</span>
+                </div>
+                <div>
+                    <span class="font-serif text-lg sm:text-xl font-bold tracking-wider text-white block leading-none">JANO <span class="text-gold-400">LIMO</span></span>
+                    <span class="text-[10px] uppercase tracking-widest text-gray-400">Chicago Cadillac Service</span>
+                </div>
+            </div>
+            <a href="tel:+17736329525" class="bg-gold-500 hover:bg-gold-400 text-onyx-950 font-bold text-xs px-4 py-2.5 rounded-full transition-colors flex items-center">
+                <i class="fa-solid fa-phone mr-2"></i> (773) 632-9525
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-3xl w-full mx-auto px-4 py-8 sm:py-12 flex-1">
+
+        <!-- Cadillac Showcase Card -->
+        <section class="bg-onyx-900 border border-onyx-800 rounded-2xl p-6 sm:p-8 text-center mb-8 shadow-xl">
+            <span class="inline-block bg-gold-500/10 text-gold-400 border border-gold-500/30 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+                Luxury Chauffeur
+            </span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-2">
+                Cadillac <span class="text-gold-400">XT6</span>
+            </h1>
+            <p class="text-sm text-gray-400 max-w-md mx-auto mb-6">
+                Clean, private black-on-black Cadillac for airport transfers and city rides. Up to 4 passengers &amp; 3 large suitcases.
+            </p>
+
+            <!-- Inline SVG Illustration of the Cadillac -->
+            <div class="bg-onyx-950 border border-onyx-800 rounded-xl p-4 sm:p-6 mb-6 flex justify-center">
+                <svg class="w-full max-w-md h-auto" viewBox="0 0 500 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Black Cadillac XT6 Illustration">
+                    <ellipse cx="250" cy="130" rx="190" ry="8" fill="#000000" fill-opacity="0.7"/>
+                    <path d="M40 105 L60 82 C65 77, 85 72, 115 72 L180 72 L210 40 C220 30, 255 25, 295 25 L375 25 C395 25, 415 32, 435 60 L455 70 L475 80 C490 85, 490 100, 485 108 L465 112 L100 112 Z" fill="#111317" stroke="#c59b27" stroke-width="2.5"/>
+                    <path d="M215 42 L285 42 L285 67 L185 67 Z" fill="#1E293B" stroke="#c59b27" stroke-width="1.5"/>
+                    <path d="M295 42 L375 42 L410 67 L295 67 Z" fill="#1E293B" stroke="#c59b27" stroke-width="1.5"/>
+                    <circle cx="120" cy="115" r="22" fill="#0A0B0D" stroke="#c59b27" stroke-width="1.5"/>
+                    <circle cx="390" cy="115" r="22" fill="#0A0B0D" stroke="#c59b27" stroke-width="1.5"/>
+                    <circle cx="120" cy="115" r="14" fill="#111317" stroke="#d3b03b" stroke-width="2"/>
+                    <circle cx="390" cy="115" r="14" fill="#111317" stroke="#d3b03b" stroke-width="2"/>
+                    <text x="250" y="98" text-anchor="middle" fill="#c59b27" font-family="serif" font-weight="bold" font-size="11">CADILLAC XT6</text>
+                </svg>
+            </div>
+
+            <!-- Simple Airport Flat Rates & Hourly -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-lg mx-auto">
+                <button type="button" id="card-ohare" onclick="selectRate('ohare', 'O\'Hare Airport - $140')" class="rate-card relative bg-onyx-950 hover:border-gold-400 border border-onyx-800 rounded-xl p-3.5 transition-colors text-center">
+                    <span class="check-badge hidden absolute top-2 right-2 w-5 h-5 rounded-full bg-gold-500 text-onyx-950 flex items-center justify-center text-[10px]">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+                    <span class="block text-xs text-gray-400">O'Hare Airport</span>
+                    <span class="block text-2xl font-serif font-bold text-gold-400">$140</span>
+                    <span class="block text-[10px] text-gray-500 mt-0.5">Flat Rate</span>
+                </button>
+                <button type="button" id="card-midway" onclick="selectRate('midway', 'Midway Airport - $120')" class="rate-card relative bg-onyx-950 hover:border-gold-400 border border-onyx-800 rounded-xl p-3.5 transition-colors text-center">
+                    <span class="check-badge hidden absolute top-2 right-2 w-5 h-5 rounded-full bg-gold-500 text-onyx-950 flex items-center justify-center text-[10px]">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+                    <span class="block text-xs text-gray-400">Midway Airport</span>
+                    <span class="block text-2xl font-serif font-bold text-gold-400">$120</span>
+                    <span class="block text-[10px] text-gray-500 mt-0.5">Flat Rate</span>
+                </button>
+                <button type="button" id="card-hourly" onclick="selectRate('hourly', 'Hourly Booking - $95/hr (3 hr min)')" class="rate-card relative bg-onyx-950 hover:border-gold-400 border border-onyx-800 rounded-xl p-3.5 transition-colors text-center">
+                    <span class="check-badge hidden absolute top-2 right-2 w-5 h-5 rounded-full bg-gold-500 text-onyx-950 flex items-center justify-center text-[10px]">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+                    <span class="block text-xs text-gray-400">Hourly Booking</span>
+                    <span class="block text-2xl font-serif font-bold text-gold-400">$95<span class="text-xs font-sans font-normal text-gray-400">/hr</span></span>
+                    <span class="block text-[10px] text-gray-500 mt-0.5">3 hr min</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Simple Booking Form -->
+        <section id="booking" class="bg-onyx-900 border border-gold-500/30 rounded-2xl p-6 sm:p-8 shadow-2xl">
+            <h2 class="font-serif text-2xl font-bold text-white text-center mb-1">Book Your Ride</h2>
+            <p class="text-xs text-gray-400 text-center mb-6">Enter your destination, date, and pickup time.</p>
+
+            <form id="simpleBookingForm" onsubmit="confirmBooking(event)" class="space-y-4">
+                <!-- Pickup Location -->
+                <div>
+                    <label for="pickup" class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1.5">Pickup Location *</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gold-400">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </span>
+                        <input type="text" id="pickup" required placeholder="e.g. Downtown Chicago or Home Address" class="w-full bg-onyx-950 border border-onyx-800 rounded-xl py-3 pl-10 pr-4 text-sm text-white focus:outline-none focus:border-gold-400 placeholder-gray-600">
+                    </div>
+                </div>
+
+                <!-- Destination -->
+                <div>
+                    <label for="destination" class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1.5">Destination *</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gold-400">
+                            <i class="fa-solid fa-flag-checkered"></i>
+                        </span>
+                        <input type="text" id="destination" required placeholder="e.g. O'Hare Airport, Midway, or Address" class="w-full bg-onyx-950 border border-onyx-800 rounded-xl py-3 pl-10 pr-4 text-sm text-white focus:outline-none focus:border-gold-400 placeholder-gray-600">
+                    </div>
+                </div>
+
+                <!-- Date & Time -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="pickupDate" class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1.5">Date *</label>
+                        <input type="date" id="pickupDate" required class="w-full bg-onyx-950 border border-onyx-800 rounded-xl py-3 px-4 text-sm text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                    <div>
+                        <label for="pickupTime" class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1.5">Pickup Time *</label>
+                        <input type="time" id="pickupTime" required class="w-full bg-onyx-950 border border-onyx-800 rounded-xl py-3 px-4 text-sm text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                </div>
+
+                <!-- Name & Phone -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="clientName" class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1.5">Your Name *</label>
+                        <input type="text" id="clientName" required placeholder="Full Name" class="w-full bg-onyx-950 border border-onyx-800 rounded-xl py-3 px-4 text-sm text-white focus:outline-none focus:border-gold-400 placeholder-gray-600">
+                    </div>
+                    <div>
+                        <label for="clientPhone" class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1.5">Phone Number *</label>
+                        <input type="tel" id="clientPhone" required placeholder="(773) 555-0199" class="w-full bg-onyx-950 border border-onyx-800 rounded-xl py-3 px-4 text-sm text-white focus:outline-none focus:border-gold-400 placeholder-gray-600">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full mt-2 bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 hover:from-gold-500 hover:to-gold-300 text-onyx-950 font-bold text-sm uppercase tracking-wider py-4 rounded-xl shadow-lg transition-all">
+                    <i class="fa-regular fa-calendar-check mr-2"></i> Book Cadillac Now
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="bg-onyx-900 border-t border-onyx-800 py-6 text-center text-xs text-gray-500">
+        <p class="text-gray-300 font-medium mb-1">Jano Limo &bull; Chicago, IL</p>
+        <p>24/7 Dispatch: <a href="tel:+17736329525" class="text-gold-400 hover:underline">(773) 632-9525</a> &bull; <a href="mailto:Janolimo1@gmail.com" class="text-gold-400 hover:underline">Janolimo1@gmail.com</a></p>
+    </footer>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-onyx-900 border border-gold-400/50 rounded-2xl p-6 max-w-md w-full text-center shadow-2xl">
+            <div class="w-12 h-12 rounded-full bg-gold-500 text-onyx-950 flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white mb-1">Booking Requested!</h3>
+            <p class="text-xs text-gray-400 mb-4">We will text or call you shortly to confirm your Cadillac XT6.</p>
+
+            <div class="bg-onyx-950 border border-onyx-800 rounded-xl p-4 text-left text-xs space-y-2 mb-5">
+                <div class="flex justify-between gap-2"><span class="text-gray-500">Confirmation #:</span><span id="sumRef" class="text-gold-400 font-bold"></span></div>
+                <div class="flex justify-between gap-2"><span class="text-gray-500">Name:</span><span id="sumName" class="text-white font-semibold"></span></div>
+                <div class="flex justify-between gap-2"><span class="text-gray-500">Phone:</span><span id="sumPhone" class="text-white font-semibold"></span></div>
+                <div class="flex justify-between gap-2"><span class="text-gray-500">Vehicle:</span><span class="text-gold-400 font-semibold">Cadillac XT6</span></div>
+                <div class="flex justify-between gap-2"><span class="text-gray-500">Rate / Service:</span><span id="sumRate" class="text-gold-400 font-semibold text-right"></span></div>
+                <div class="flex justify-between gap-2"><span class="text-gray-500">Pickup:</span><span id="sumPickup" class="text-white font-semibold text-right"></span></div>
+                <div class="flex justify-between gap-2"><span class="text-gray-500">Destination:</span><span id="sumDest" class="text-white font-semibold text-right"></span></div>
+                <div class="flex justify-between gap-2"><span class="text-gray-500">When:</span><span id="sumWhen" class="text-gold-400 font-semibold text-right"></span></div>
+            </div>
+
+            <div class="space-y-2.5 mb-3">
+                <a id="smsSendBtn" href="#" class="w-full flex items-center justify-center bg-gold-500 hover:bg-gold-400 text-onyx-950 font-bold text-xs uppercase py-3 rounded-xl transition-colors">
+                    <i class="fa-solid fa-comment-sms mr-2"></i> Send Booking via Text (773-632-9525)
+                </a>
+                <a id="emailSendBtn" href="#" class="w-full flex items-center justify-center bg-onyx-800 hover:bg-onyx-700 text-white font-bold text-xs uppercase py-3 rounded-xl transition-colors border border-onyx-700">
+                    <i class="fa-solid fa-envelope mr-2"></i> Send Booking via Email
+                </a>
+            </div>
+
+            <button onclick="closeModal()" class="w-full bg-transparent hover:text-white text-gray-400 font-semibold text-xs uppercase py-2 transition-colors">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Set default pickup date to today
+        const dateInput = document.getElementById('pickupDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+
+        let selectedRateLabel = 'Standard Rate (Quote on Confirmation)';
+
+        // Select a rate card and show the gold checkmark in the top-right corner
+        function selectRate(cardKey, label) {
+            selectedRateLabel = label;
+
+            document.querySelectorAll('.rate-card').forEach(card => {
+                card.classList.remove('border-gold-400', 'ring-1', 'ring-gold-400');
+                card.classList.add('border-onyx-800');
+                const badge = card.querySelector('.check-badge');
+                if (badge) badge.classList.add('hidden');
+            });
+
+            const activeCard = document.getElementById('card-' + cardKey);
+            if (activeCard) {
+                activeCard.classList.remove('border-onyx-800');
+                activeCard.classList.add('border-gold-400', 'ring-1', 'ring-gold-400');
+                const activeBadge = activeCard.querySelector('.check-badge');
+                if (activeBadge) activeBadge.classList.remove('hidden');
+            }
+        }
+
+        // Handle booking form submission and display summary modal with SMS & Email links
+        function confirmBooking(event) {
+            event.preventDefault();
+
+            const ref = 'JL-' + Math.floor(100000 + Math.random() * 900000);
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const pickup = document.getElementById('pickup').value.trim();
+            const dest = document.getElementById('destination').value.trim();
+            const when = `${document.getElementById('pickupDate').value} at ${document.getElementById('pickupTime').value}`;
+
+            document.getElementById('sumRef').innerText = ref;
+            document.getElementById('sumName').innerText = name;
+            document.getElementById('sumPhone').innerText = phone;
+            document.getElementById('sumRate').innerText = selectedRateLabel;
+            document.getElementById('sumPickup').innerText = pickup;
+            document.getElementById('sumDest').innerText = dest;
+            document.getElementById('sumWhen').innerText = when;
+
+            const messageText = `New Jano Limo Booking (${ref})\nVehicle: Cadillac XT6\nRate: ${selectedRateLabel}\nName: ${name}\nPhone: ${phone}\nPickup: ${pickup}\nDestination: ${dest}\nWhen: ${when}`;
+            const encodedMsg = encodeURIComponent(messageText);
+
+            const smsUrl = `sms:+17736329525?body=${encodedMsg}`;
+            const emailUrl = `mailto:Janolimo1@gmail.com?subject=${encodeURIComponent('New Jano Limo Booking - ' + ref)}&body=${encodedMsg}`;
+
+            document.getElementById('smsSendBtn').href = smsUrl;
+            document.getElementById('emailSendBtn').href = emailUrl;
+
+            document.getElementById('confirmModal').classList.remove('hidden');
+            document.getElementById('simpleBookingForm').reset();
+            dateInput.value = today;
+
+            // Open the rider's text message app with the booking details ready to send to you
+            window.location.href = smsUrl;
+        }
+
+        // Close confirmation modal
+        function closeModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
