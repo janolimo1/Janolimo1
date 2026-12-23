@@ -226,6 +226,16 @@
 
         let selectedRateLabel = 'Standard Rate (Quote on Confirmation)';
 
+        // Convert 24-hour time string (e.g., "14:30") to 12-hour AM/PM format (e.g., "2:30 PM")
+        function formatTime12Hour(timeStr) {
+            if (!timeStr) return '';
+            const [hourStr, minute] = timeStr.split(':');
+            let hour = parseInt(hourStr, 10);
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            hour = hour % 12 || 12;
+            return `${hour}:${minute} ${ampm}`;
+        }
+
         // Select a rate card and show the gold checkmark in the top-right corner
         function selectRate(cardKey, label) {
             selectedRateLabel = label;
@@ -255,7 +265,8 @@
             const phone = document.getElementById('clientPhone').value.trim();
             const pickup = document.getElementById('pickup').value.trim();
             const dest = document.getElementById('destination').value.trim();
-            const when = `${document.getElementById('pickupDate').value} at ${document.getElementById('pickupTime').value}`;
+            const formattedTime = formatTime12Hour(document.getElementById('pickupTime').value);
+            const when = `${document.getElementById('pickupDate').value} at ${formattedTime}`;
 
             document.getElementById('sumRef').innerText = ref;
             document.getElementById('sumName').innerText = name;
